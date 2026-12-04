@@ -37,8 +37,8 @@ h1{font-size:40px;line-height:1.15;font-weight:700;margin:4px 0 6px;letter-spaci
 .opts li{background:#f5f6fa;border-radius:12px;padding:9px 14px}
 .opts li.ok{background:#e1f5ec;color:#136a47;font-weight:600}
 .fig svg{display:block;margin:0 auto}
-.uk{color:#2b5fb3;font-size:.82em;font-weight:500;border-top:1px dashed var(--line);padding-top:12px;max-width:760px}
-.q+.uk{font-size:22px}.q.long+.uk,.ans+.uk{font-size:18px}.gl{font-size:34px;font-weight:700}.gl.u{color:#2b5fb3}.gsub{font-size:19px;color:var(--mut);max-width:680px}
+.ru{color:#2b5fb3;font-size:.82em;font-weight:500;border-top:1px dashed var(--line);padding-top:12px;max-width:760px}
+.q+.ru{font-size:22px}.q.long+.ru,.ans+.ru{font-size:18px}.gl{font-size:34px;font-weight:700}.gl.u{color:#2b5fb3}.gsub{font-size:19px;color:var(--mut);max-width:680px}
 .foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:22px}
 .foot .hint{font-size:14px;color:var(--mut)}
 .nav{display:flex;align-items:center;gap:22px}
@@ -87,7 +87,7 @@ h1{font-size:40px;line-height:1.15;font-weight:700;margin:4px 0 6px;letter-spaci
   </div>
 </div>
 <script src="../src/lax-data.js"></script>
-<script src="../src/kraft7-uk.js"></script>
+<script src="../src/kraft7-ru.js"></script>
 <script>
 const TITLES={biologi7:"Biologi åk 7",biologi8:"Biologi åk 8",biologi9:"Biologi åk 9",evolution7:"Evolution åk 7",ekologi7:"Ekologi åk 7",manniska8:"Människokroppen åk 8",genetik:"Genetik åk 9",periodiska9:"Periodiska systemet och kemisk bindning",kraft7:"Kraft och rörelse åk 7"};
 const SUBJ={periodiska9:"Kemi",kraft7:"Fysik"};
@@ -275,23 +275,23 @@ Object.assign(FIG,{
 });
 
 /* ───────── Kort ───────── */
-const LANG_UK=new URLSearchParams(location.search).get("lang")==="uk";
-const ukq=q=>LANG_UK&&UK_KRAFT7[q.id]?UK_KRAFT7[q.id]:null;
+const LANG_RU=new URLSearchParams(location.search).get("lang")==="ru";
+const rukq=q=>LANG_RU&&RU_KRAFT7[q.id]?RU_KRAFT7[q.id]:null;
 const frontHtml=q=>{
-  if(q.gloss)return `<p class="gl">${esc(q.gloss[0])}</p><p class="gsub">Begrepp · Термін</p>`;
+  if(q.gloss)return `<p class="gl">${esc(q.gloss[0])}</p><p class="gsub">Begrepp · Термин</p>`;
   const long=q.text.length>90?" long":"";
   let h=`<p class="q${long}">${esc(q.text)}</p>`;
   if(q.type==="multi")h+=`<ul class="opts">${Object.keys(q.opts).sort().map(k=>`<li>${k}. ${esc(q.opts[k])}</li>`).join("")}</ul>`;
-  const u=ukq(q);if(u)h+=`<p class="uk" lang="uk">${esc(u.q)}</p>`;
+  const u=rukq(q);if(u)h+=`<p class="ru" lang="ru">${esc(u.q)}</p>`;
   return h};
 const backHtml=q=>{
-  if(q.gloss){const g=q.gloss;return `<p class="gl u" lang="uk">${esc(g[2])}</p><p class="gsub">${esc(g[1])}</p><p class="gsub uk" lang="uk">${esc(g[3])}</p>`}
+  if(q.gloss){const g=q.gloss;return `<p class="gl u" lang="ru">${esc(g[2])}</p><p class="gsub">${esc(g[1])}</p><p class="gsub ru" lang="ru">${esc(g[3])}</p>`}
   let h="";const f=FIG[q.id];
   if(f)h+=`<div class="fig">${f()}</div>`;
   if(q.type==="multi"){
     h+=`<ul class="opts">${Object.keys(q.opts).sort().map(k=>`<li class="${(q.correct||[]).includes(k)?"ok":""}">${(q.correct||[]).includes(k)?"✓ ":""}${k}. ${esc(q.opts[k])}</li>`).join("")}</ul>`;
   }else{const t=(q.modelAnswer||q.explanation||"").replace(/\b\d+ p:\s*/g,"").replace(/\s*Godta också:.*$/s,"");h+=`<p class="ans${t.length>180?" long":""}">${esc(t)}</p>`}
-  const u=ukq(q);if(u)h+=`<p class="uk" lang="uk">${esc(u.a)}</p>`;
+  const u=rukq(q);if(u)h+=`<p class="ru" lang="ru">${esc(u.a)}</p>`;
   return h};
 
 let topic,all=[],order=[],i=0,flip=false,swap=false,track=false,shuf=false,mark={};
@@ -300,7 +300,7 @@ function paint(){
   if(!n){$("front").innerHTML='<p class="q">Inga kort här.</p>';$("back").innerHTML="";return}
   const q=order[i],F=frontHtml(q),B=backHtml(q);
   $("front").innerHTML=swap?B:F;$("back").innerHTML=swap?F:B;
-  const L=LANG_UK?{q:"Fråga · Питання",a:"Svar · Відповідь"}:{q:"Fråga",a:"Svar"};
+  const L=LANG_RU?{q:"Fråga · Вопрос",a:"Svar · Ответ"}:{q:"Fråga",a:"Svar"};
   $("lf").textContent=swap?L.a:L.q;$("lb").textContent=swap?L.q:L.a;
   $("card").classList.toggle("flip",flip);
   $("pos").textContent=`${i+1} / ${n}`;
@@ -312,9 +312,9 @@ function paint(){
 function go(d){flip=false;i=(i+d+order.length)%order.length;paint()}
 function build(keep){order=all.slice();if(shuf)order.sort(()=>Math.random()-.5);if(!keep)i=0;flip=false;paint()}
 function load(t){topic=t;all=(LAX_DATA[t]||[]).slice();
-  if(LANG_UK&&t==="kraft7")all=all.concat(UK_GLOSS.map((g,k)=>({id:"gloss-"+k,gloss:g})));mark={};i=0;shuf=false;swap=false;track=false;
+  if(LANG_RU&&t==="kraft7")all=all.concat(RU_GLOSS.map((g,k)=>({id:"gloss-"+k,gloss:g})));mark={};i=0;shuf=false;swap=false;track=false;
   ["bTrack","bShuf","bSwap"].forEach(b=>$(b).setAttribute("aria-pressed","false"));$("track").classList.remove("on");
-  $("eyebrow").textContent=(SUBJ[t]||"Biologi")+" · Läxförhör";$("title").textContent=(TITLES[t]||t)+(LANG_UK&&t==="kraft7"?" · Сила і рух, 7 клас":"");
+  $("eyebrow").textContent=(SUBJ[t]||"Biologi")+" · Läxförhör";$("title").textContent=(TITLES[t]||t)+(LANG_RU&&t==="kraft7"?" · Сила и движение, 7 класс":"");
   document.title="Frågekort – "+(TITLES[t]||t);
   document.querySelectorAll("#topics button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===t));build()}
 const P=new URLSearchParams(location.search),want=P.get("topic");
