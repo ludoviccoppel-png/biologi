@@ -278,14 +278,14 @@ Object.assign(FIG,{
 const LANG_RU=new URLSearchParams(location.search).get("lang")==="ru";
 const rukq=q=>LANG_RU&&RU_KRAFT7[q.id]?RU_KRAFT7[q.id]:null;
 const frontHtml=q=>{
-  if(q.gloss)return `<p class="gl">${esc(q.gloss[0])}</p><p class="gsub">Begrepp · Термин</p>`;
+  if(q.gloss)return `<p class="gl">${esc(q.gloss[0])}</p><p class="gl u" lang="ru">${esc(q.gloss[2])}</p><p class="gsub">Begrepp · Термин</p>`;
   const long=q.text.length>90?" long":"";
   let h=`<p class="q${long}">${esc(q.text)}</p>`;
   if(q.type==="multi")h+=`<ul class="opts">${Object.keys(q.opts).sort().map(k=>`<li>${k}. ${esc(q.opts[k])}</li>`).join("")}</ul>`;
   const u=rukq(q);if(u)h+=`<p class="ru" lang="ru">${esc(u.q)}</p>`;
   return h};
 const backHtml=q=>{
-  if(q.gloss){const g=q.gloss;return `<p class="gl u" lang="ru">${esc(g[2])}</p><p class="gsub">${esc(g[1])}</p><p class="gsub ru" lang="ru">${esc(g[3])}</p>`}
+  if(q.gloss){const g=q.gloss;return `<p class="gl">${esc(g[0])}</p><p class="gl u" lang="ru">${esc(g[2])}</p><p class="gsub">${esc(g[1])}</p><p class="gsub ru" lang="ru">${esc(g[3])}</p>`}
   let h="";const f=FIG[q.id];
   if(f)h+=`<div class="fig">${f()}</div>`;
   if(q.type==="multi"){
