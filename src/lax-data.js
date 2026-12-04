@@ -1368,7 +1368,7 @@ const LAX_DATA = {
       modelAnswer:
         "1 p: Astronauten utövar en kraft på verktyget så att det accelererar framåt. 1 p: Enligt kraft och motkraft (Newtons 3:e lag) utövar verktyget en lika stor kraft på astronauten, men åt motsatt håll. Astronauten åker därför baklänges, bort från rymdskeppet. 1 p: Astronautens massa är större än verktygets, så astronautens fart blir lägre än verktygets.",
     },
-    // Fyra egna frågor om centralrörelse och fritt fall (facit skrivet av Claude, ej från häftet).
+    // Egna frågor om centralrörelse och fritt fall (facit skrivet av Claude, ej från häftet).
     {
       id: "kraft7-c1",
       type: "open",
@@ -1400,6 +1400,70 @@ const LAX_DATA = {
       text: "Ett klot av papper och ett klot av järn har exakt samma form och storlek och släpps samtidigt i luft. Vilket når marken först, och varför? Vad händer om försöket görs i vakuum?",
       modelAnswer:
         "1 p: Järnklotet når marken först. 1 p: Luftmotståndet är ungefär lika stort på båda eftersom formen är lika, men tyngdkraften på pappersklotet är mycket mindre, så luftmotståndet bromsar pappersklotet mycket mer. Järnklotet har så stor tyngdkraft att luftmotståndet knappt märks. 1 p: I vakuum finns inget luftmotstånd, så båda faller lika snabbt (bara tyngdkraften verkar, samma tyngdacceleration) och landar samtidigt.",
+    },
+    {
+      id: "kraft7-c5",
+      type: "open",
+      points: 2,
+      text: "En boll hålls i ett snöre och snurras i en cirkel. Åt vilket håll verkar kraften från snöret på bollen, och vad kallas den kraften?",
+      modelAnswer:
+        "1 p: Kraften verkar inåt, mot cirkelns mittpunkt (snöret drar bollen mot handen). 1 p: Den kallas centripetalkraft (kraften mot centrum). Den gör att bollen hela tiden byter riktning i stället för att fortsätta rakt fram.",
+    },
+    {
+      id: "kraft7-c6",
+      type: "open",
+      points: 2,
+      text: "En bil kör med konstant fart 20 m/s genom en rundkörning. Har bilen acceleration? Förklara.",
+      modelAnswer:
+        "1 p: Ja, bilen har acceleration. 1 p: Acceleration betyder ändrad hastighet, och hastighet har både storlek och riktning. Riktningen ändras hela tiden i kurvan, även om farten är konstant, så hastigheten ändras. Accelerationen pekar mot cirkelns mitt.",
+    },
+    {
+      id: "kraft7-c7",
+      type: "open",
+      points: 3,
+      text: "Du snurrar en boll i ett snöre allt snabbare. Vad händer med snörets dragkraft, och vad händer om snöret går av? Beskriv bollens rörelse efter det.",
+      modelAnswer:
+        "1 p: Dragkraften i snöret måste bli större ju snabbare bollen snurrar (det krävs mer centripetalkraft). 1 p: Om snöret går av försvinner kraften mot mitten. 1 p: Bollen flyger då iväg rakt fram längs cirkelns tangent i den riktning den hade i ögonblicket, inte utåt från mitten.",
+    },
+    {
+      id: "kraft7-c8",
+      type: "open",
+      points: 2,
+      text: "Vilken kraft håller månen i sin bana runt jorden, och vad skulle hända med månen om den kraften försvann?",
+      modelAnswer:
+        "1 p: Gravitationskraften (tyngdkraften) från jorden verkar som centripetalkraft mot jordens mitt. 1 p: Utan den skulle månen fortsätta rakt fram i sin rörelseriktning och lämna jorden (längs tangenten).",
+    },
+    {
+      id: "kraft7-c9",
+      type: "open",
+      points: 3,
+      text: "En sten släpps från ett högt torn. Bortse från luftmotståndet och använd g = 10 m/s². Beräkna stenens fart och hur långt den fallit efter 2 s.",
+      modelAnswer:
+        "1 p: Fritt fall ger konstant acceleration g = 10 m/s². 1 p: Farten v = g·t = 10·2 = 20 m/s. 1 p: Sträckan s = ½·g·t² = ½·10·2² = 20 m.",
+    },
+    {
+      id: "kraft7-c10",
+      type: "open",
+      points: 3,
+      text: "En boll tappas från 80 m höjd (g = 10 m/s², inget luftmotstånd). Hur lång tid tar det innan den når marken, och med vilken fart slår den i?",
+      modelAnswer:
+        "1 p: s = ½·g·t² ger 80 = 5·t², så t² = 16. 1 p: t = 4 s. 1 p: v = g·t = 10·4 = 40 m/s.",
+    },
+    {
+      id: "kraft7-c11",
+      type: "open",
+      points: 2,
+      text: "En tung och en lätt sten släpps samtidigt från samma höjd, utan luftmotstånd. Vilken landar först? Förklara varför trots att tyngdkraften är större på den tunga.",
+      modelAnswer:
+        "1 p: De landar samtidigt. 1 p: Den tunga stenen har större tyngdkraft, men också större massa (tröghet). Accelerationen a = F/m = g blir lika för båda, 10 m/s².",
+    },
+    {
+      id: "kraft7-c12",
+      type: "open",
+      points: 3,
+      text: "En fallskärmshoppare faller först snabbare och snabbare men når sedan en konstant fart. Förklara med krafter varför, och vad är nettokraften när farten är konstant?",
+      modelAnswer:
+        "1 p: Först är tyngdkraften större än luftmotståndet, så hopparen accelererar nedåt. 1 p: Luftmotståndet ökar med farten tills det är lika stort som tyngdkraften. 1 p: Då är nettokraften noll, accelerationen noll och farten konstant (Newtons första lag).",
     },
   ],
 
