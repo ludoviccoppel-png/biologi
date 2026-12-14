@@ -37,7 +37,7 @@ const Lax = (() => {
 
 
   // ── Periodiskt system bredvid frågan (kemiämnen) ──
-  const PT_TOPICS = ["elektronskal9", "periodiska9"];
+  const PT_TOPICS = ["elektronskal9", "periodiska9", "salter9"];
   const PT_EL = [
     [1,"H","Väte",1,1,1,"icke"],[2,"He","Helium",18,1,4,"adel"],[3,"Li","Litium",1,2,7,"alkali"],[4,"Be","Beryllium",2,2,9,"jord"],
     [5,"B","Bor",13,2,11,"halvm"],[6,"C","Kol",14,2,12,"icke"],[7,"N","Kväve",15,2,14,"icke"],[8,"O","Syre",16,2,16,"icke"],
