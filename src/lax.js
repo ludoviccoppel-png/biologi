@@ -934,6 +934,7 @@ const Lax = (() => {
   }
 
   async function checkOpen() {
+    if (window.AI_PAUSED) return;
     const r = cur();
     const ta = el("lax-open-ta");
     const input = ta?.value.trim();
@@ -1013,6 +1014,7 @@ POÄNG: [ett heltal: ${scaleText}]
   }
 
   async function getHint(ev) {
+    if (window.AI_PAUSED) return;
     const r = cur();
     if (r.status === "done" || r.hintBusy) return;
     const btn = ev.currentTarget;
@@ -1076,6 +1078,7 @@ POÄNG: [ett heltal: ${scaleText}]
   }
 
   async function sendChat() {
+    if (window.AI_PAUSED) return;
     const r = cur();
     const ta = el("lax-chat-input");
     const msg = ta.value.trim();
@@ -1149,16 +1152,18 @@ POÄNG: [ett heltal: ${scaleText}]
         b.disabled = r.sel.length === 0;
         wrap.appendChild(b);
       } else if (type === "open") {
-        const b = mkBtn(r.busy ? "Bedömer…" : "Bedöm mitt svar", "btn-primary", checkOpen);
+        const b = mkBtn(window.AI_PAUSED ? "🔒 Bedömningen är pausad" : r.busy ? "Bedömer…" : "Bedöm mitt svar", "btn-primary", checkOpen);
         b.id = "lax-check-btn";
-        b.disabled = r.busy;
+        b.disabled = r.busy || !!window.AI_PAUSED;
         wrap.appendChild(b);
       }
-      const h = mkBtn(r.hintBusy ? "Hämtar…" : r.hints.length ? "💡 Nytt tips" : "💡 Tips", "btn-secondary", getHint);
-      h.disabled = r.busy || !!r.hintBusy;
-      wrap.appendChild(h);
+      if (!window.AI_PAUSED) {
+        const h = mkBtn(r.hintBusy ? "Hämtar…" : r.hints.length ? "💡 Nytt tips" : "💡 Tips", "btn-secondary", getHint);
+        h.disabled = r.busy || !!r.hintBusy;
+        wrap.appendChild(h);
+      }
       const noMore = !hasUnused();
-      const s = mkBtn(noMore ? "Inga fler nya frågor" : "Hoppa över →", "btn-skip", skip);
+      const s = mkBtn(noMore ? "Inga fler nya frågor" : (window.AI_PAUSED && type === "open") ? "Nästa fråga →" : "Hoppa över →", "btn-skip", skip);
       s.disabled = r.busy || noMore;
       wrap.appendChild(s);
     } else {

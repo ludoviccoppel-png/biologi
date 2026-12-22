@@ -296,6 +296,13 @@ function renderActions({ type, done = false, loading = false }) {
     if (type === "match") {
       wrap.appendChild(mkBtn("Kontrollera svar", "btn-primary", checkMatch));
     } else if (type === "open") {
+      if (window.AI_PAUSED) {
+        const pb = mkBtn("🔒 Bedömningen är pausad", "btn-primary", () => {});
+        pb.disabled = true;
+        wrap.appendChild(pb);
+        wrap.appendChild(mkBtn("Nästa fråga →", "btn-skip", skipQuestion));
+        return;
+      }
       const checkBtn = mkBtn("Bedöm mitt svar", "btn-primary", checkOpen);
       if (loading) checkBtn.disabled = true;
       wrap.appendChild(checkBtn);

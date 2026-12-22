@@ -18,8 +18,8 @@
 </header>
 
 <main>
-<style>.ai-paus #section-laxförhör,.ai-paus #section-prov,.ai-paus #section-np,.ai-paus #lax-panel{display:none!important}.ai-paus-info{display:none}.ai-paus .ai-paus-info{display:block;margin:0 0 24px;padding:12px 16px;border-radius:10px;background:#fff4d6;border:1px solid #e6c56b;color:#5a4500}</style>
-<div class="ai-paus-info">Läxförhören och övningsproven med AI-bedömning är pausade tills vidare. De interaktiva övningarna fungerar som vanligt.</div>
+<style>.ai-paus #chat-section,.ai-paus #lax-chat-section,.ai-paus #hint-box,.ai-paus #lax-hint{display:none!important}.ai-paus-info{display:none}.ai-paus .ai-paus-info{display:block;margin:0 0 24px;padding:12px 16px;border-radius:10px;background:#fff4d6;border:1px solid #e6c56b;color:#5a4500}</style>
+<div class="ai-paus-info">🔒 AI-bedömningen är pausad tills vidare. Du kan öppna läxförhör och prov och läsa frågorna, och flervalsfrågor rättas som vanligt. Skrivsvar kan inte skickas för bedömning just nu.</div>
 
   <aside id="lax-pt" class="pt-box" hidden aria-label="Periodiska systemet"></aside>
 
@@ -258,12 +258,13 @@
 <script src="src/facit-data.js"></script>
 <script src="src/lax-data.js"></script>
 <!-- Modules -->
+<script>window.AI_PAUSED = true; // AI-bedömning pausad – sätt false för att slå på igen</script>
 <script src="src/config.js"></script>
 <script src="src/questions.js"></script>
 <script src="src/facit.js"></script>
 <script src="src/api.js"></script>
 <script src="src/app.js"></script>
-<script src="src/lax.js?v=3"></script>
+<script src="src/lax.js?v=4"></script>
 <script src="src/apps.js"></script>
 </body>
 </html>
