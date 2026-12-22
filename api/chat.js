@@ -22,6 +22,12 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
+  // AI-bedömningen är pausad tills kommunen gett besked. Sätt AI_PAUSED = false för att slå på igen.
+  const AI_PAUSED = true;
+  if (AI_PAUSED) {
+    return res.status(503).json({ error: "AI-bedömningen är pausad tills vidare." });
+  }
+
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
     return res.status(500).json({ error: "API key not configured on server" });
